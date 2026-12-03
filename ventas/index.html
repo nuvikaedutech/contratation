@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuvika · Trabaja en ventas</title>
+<meta name="description" content="Postúlate al equipo comercial de Nuvika: asesores, ejecutivos B2B, televentas y líderes comerciales.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15134a; --ink:#2b2a5c; --muted:#6b6a8f;
+    --purple:#7b3ff2; --blue:#2f8bff; --grad:linear-gradient(135deg,#7b3ff2 0%,#2f8bff 100%);
+    --bg:#f6f5fc; --card:#ffffff; --line:#e4e2f3; --ok:#14a06b; --err:#d93a5b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Outfit",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:var(--purple)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto;padding:18px 20px}
+  .topbar img{height:44px;mix-blend-mode:multiply}
+  .lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+  .lang button{border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+  .lang button.active{background:var(--grad);color:#fff}
+
+  .hero{max-width:960px;margin:0 auto;padding:28px 20px 12px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 14px;color:var(--navy);font-weight:800}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.12rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem;color:var(--navy)}
+  .badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:#efe8ff;color:#5a26c9;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem}
+
+  main{max-width:760px;margin:24px auto 60px;padding:0 20px}
+  form,.thanks{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px -30px rgba(43,42,92,.35)}
+  fieldset{border:0;margin:0 0 28px;padding:0}
+  legend{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label.f{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .req::after{content:" *";color:var(--err)}
+  .hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],select,textarea{
+    width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fcfcff;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(123,63,242,.12)}
+  textarea{min-height:110px;resize:vertical}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt>span{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;background:#fcfcff;transition:.15s;height:100%}
+  .opt>span::before{content:"";width:18px;height:18px;flex:none;border:2px solid #c9c6e4;border-radius:6px;background:#fff}
+  .opt input[type=radio]+span::before{border-radius:50%}
+  .opt input:checked+span{border-color:var(--purple);background:#f3edff;color:#4b1fb0}
+  .opt input:checked+span::before{background:var(--grad);border-color:transparent;box-shadow:inset 0 0 0 3px #fff}
+  .opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(123,63,242,.18)}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  .star{color:var(--purple)}
+  .file{border:1.5px dashed #c9c6e4;border-radius:12px;padding:14px;background:#fcfcff}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--purple)}
+  .hp{position:absolute;left:-9999px}
+  .error{color:var(--err);font-size:.85rem;margin-top:6px;display:none}
+  .show{display:block}
+  button.submit{width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:1.1rem;font-weight:700;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 12px 30px -12px rgba(123,63,242,.7);transition:transform .1s,opacity .2s}
+  button.submit:hover{transform:translateY(-1px)}
+  button.submit:disabled{opacity:.6;cursor:wait;transform:none}
+  .alert{border-radius:12px;padding:12px 14px;margin-bottom:16px;display:none;font-weight:500}
+  .alert.err{background:#fdecef;color:#a3203d;display:block}
+  .thanks{display:none;text-align:center;padding:48px 32px}
+  .thanks .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:2rem}
+  .thanks h2{color:var(--navy);margin:0 0 8px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}form,.thanks{padding:22px;border-radius:18px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="../assets/logo.png" alt="Nuvika">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" class="active">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</div>
+
+<section class="hero">
+  <h1 data-i18n="title">Únete al <span>equipo comercial de Nuvika</span></h1>
+  <p data-i18n="subtitle">Buscamos personas con talento para las ventas que quieran llevar la educación en tecnología a más familias, colegios e instituciones.</p>
+  <div class="chips">
+    <span class="chip" data-i18n="chip1">Asesor comercial</span>
+    <span class="chip" data-i18n="chip2">Ejecutivo B2B · Colegios</span>
+    <span class="chip" data-i18n="chip3">Televentas</span>
+    <span class="chip" data-i18n="chip4">Líder comercial</span>
+  </div>
+  <div class="badge">✦ <span data-i18n="badge">Remoto e híbrido · Comisiones atractivas · El inglés es un plus</span></div>
+</section>
+
+<main>
+  <form id="applyForm" novalidate>
+    <div id="formAlert" class="alert" role="alert"></div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend><span class="n">1</span><span data-i18n="s1">Datos personales</span></legend>
+      <div class="grid">
+        <div class="full">
+          <label class="f req" for="nombre" data-i18n="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name">
+        </div>
+        <div>
+          <label class="f req" for="email" data-i18n="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div>
+          <label class="f req" for="telefono" data-i18n="telefono">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefono" name="telefono" required autocomplete="tel" placeholder="+57 300 000 0000">
+        </div>
+        <div>
+          <label class="f req" for="pais" data-i18n="pais">País</label>
+          <input type="text" id="pais" name="pais" required autocomplete="country-name">
+        </div>
+        <div>
+          <label class="f req" for="ciudad" data-i18n="ciudad">Ciudad</label>
+          <input type="text" id="ciudad" name="ciudad" required autocomplete="address-level2">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2</span><span data-i18n="s2">Cargo y condiciones</span></legend>
+      <label class="f req" data-i18n="cargoLbl">¿A qué cargo te postulas?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="cargo" value="Asesor comercial" required><span data-i18n="chip1">Asesor comercial</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="Ejecutivo B2B (colegios e instituciones)"><span data-i18n="chip2">Ejecutivo B2B · Colegios</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="Televentas"><span data-i18n="chip3">Televentas</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="Líder comercial"><span data-i18n="chip4">Líder comercial</span></label>
+      </div>
+      <div class="error" data-err="cargo" data-i18n="errChoose">Selecciona una opción.</div>
+
+      <div class="grid" style="margin-top:16px">
+        <div>
+          <label class="f req" for="modalidad" data-i18n="modLbl">Modalidad preferida</label>
+          <select id="modalidad" name="modalidad" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Remoto" data-i18n="remote">Remoto</option>
+            <option value="Presencial" data-i18n="onsite">Presencial</option>
+            <option value="Híbrido" data-i18n="hybrid">Híbrido</option>
+            <option value="Cualquiera" data-i18n="any">Cualquiera</option>
+          </select>
+        </div>
+        <div>
+          <label class="f req" for="jornada" data-i18n="jorLbl">Jornada</label>
+          <select id="jornada" name="jornada" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Tiempo completo" data-i18n="full">Tiempo completo</option>
+            <option value="Medio tiempo" data-i18n="part">Medio tiempo</option>
+            <option value="Solo comisión" data-i18n="comm">Solo comisión</option>
+          </select>
+        </div>
+        <div>
+          <label class="f req" for="aspiracion" data-i18n="aspLbl">Aspiración salarial mensual</label>
+          <input type="text" id="aspiracion" name="aspiracion" required placeholder="Ej: COP 2.500.000 + comisiones">
+        </div>
+        <div>
+          <label class="f req" for="inicio" data-i18n="iniLbl">Disponibilidad para iniciar</label>
+          <select id="inicio" name="inicio" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Inmediata" data-i18n="now">Inmediata</option>
+            <option value="En 2 semanas" data-i18n="2w">En 2 semanas</option>
+            <option value="En 1 mes" data-i18n="1m">En 1 mes</option>
+            <option value="Más de 1 mes" data-i18n="more">Más de 1 mes</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3</span><span data-i18n="s3">Experiencia en ventas</span></legend>
+      <div class="grid">
+        <div>
+          <label class="f req" for="experiencia_anios" data-i18n="expLbl">Años de experiencia en ventas</label>
+          <select id="experiencia_anios" name="experiencia_anios" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Ninguna" data-i18n="exp0">Sin experiencia</option>
+            <option value="Menos de 1 año" data-i18n="exp1">Menos de 1 año</option>
+            <option value="1-2 años" data-i18n="exp2">1 a 2 años</option>
+            <option value="3-5 años" data-i18n="exp3">3 a 5 años</option>
+            <option value="Más de 5 años" data-i18n="exp4">Más de 5 años</option>
+          </select>
+        </div>
+        <div>
+          <label class="f req" for="cumplimiento" data-i18n="cumLbl">Cumplimiento promedio de metas</label>
+          <select id="cumplimiento" name="cumplimiento" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Más del 100%" data-i18n="c1">Más del 100%</option>
+            <option value="80% a 100%" data-i18n="c2">80% a 100%</option>
+            <option value="Menos del 80%" data-i18n="c3">Menos del 80%</option>
+            <option value="No he tenido metas" data-i18n="c4">No he tenido metas</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f req" data-i18n="tiposLbl">¿Qué tipo de ventas has hecho? (puedes elegir varias)</label>
+          <div class="options">
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="B2C (familias / personas)"><span data-i18n="t1">B2C (familias / personas)</span></label>
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="B2B (empresas / colegios)"><span data-i18n="t2">B2B (empresas / colegios)</span></label>
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="Telefónica"><span data-i18n="t3">Telefónica</span></label>
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="Digital / WhatsApp / redes"><span data-i18n="t4">Digital / WhatsApp / redes</span></label>
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="Presencial / campo"><span data-i18n="t5">Presencial / campo</span></label>
+            <label class="opt"><input type="checkbox" name="tipos_venta" value="Ninguna aún"><span data-i18n="t6">Ninguna aún</span></label>
+          </div>
+          <div class="error" data-err="tipos_venta" data-i18n="errMulti">Elige al menos una opción.</div>
+        </div>
+        <div class="full">
+          <label class="f req" data-i18n="eduLbl">¿Has vendido productos o servicios educativos?</label>
+          <div class="options">
+            <label class="opt"><input type="radio" name="sector_educativo" value="Sí" required><span data-i18n="yes">Sí</span></label>
+            <label class="opt"><input type="radio" name="sector_educativo" value="No"><span>No</span></label>
+          </div>
+          <div class="error" data-err="sector_educativo" data-i18n="errChoose">Selecciona una opción.</div>
+        </div>
+        <div class="full">
+          <label class="f req" data-i18n="crmLbl">¿Qué CRM o herramientas has usado?</label>
+          <div class="options">
+            <label class="opt"><input type="checkbox" name="crm" value="HubSpot"><span>HubSpot</span></label>
+            <label class="opt"><input type="checkbox" name="crm" value="Salesforce"><span>Salesforce</span></label>
+            <label class="opt"><input type="checkbox" name="crm" value="Zoho"><span>Zoho</span></label>
+            <label class="opt"><input type="checkbox" name="crm" value="Pipedrive"><span>Pipedrive</span></label>
+            <label class="opt"><input type="checkbox" name="crm" value="Otro"><span data-i18n="other">Otro</span></label>
+            <label class="opt"><input type="checkbox" name="crm" value="Ninguno"><span data-i18n="noneTool">Ninguno</span></label>
+          </div>
+          <div class="error" data-err="crm" data-i18n="errMulti">Elige al menos una opción.</div>
+        </div>
+        <div class="full">
+          <label class="f" for="logro" data-i18n="logroLbl">Cuéntanos tu mejor logro en ventas (opcional)</label>
+          <textarea id="logro" name="logro" maxlength="1000" data-i18n-ph="logroPh" placeholder="Ej: Superé la meta trimestral en 130% cerrando 25 colegios."></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4</span><span data-i18n="s4">Idiomas</span></legend>
+      <label class="f req" for="nivel_ingles" data-i18n="nivelIngles">Nivel de inglés</label>
+      <select id="nivel_ingles" name="nivel_ingles" required>
+        <option value="" data-i18n="select">Selecciona…</option>
+        <option value="Nativo" data-i18n="native">Nativo / Bilingüe</option>
+        <option value="C2">C2 – Proficiency</option>
+        <option value="C1">C1 – Advanced</option>
+        <option value="B2">B2 – Upper intermediate</option>
+        <option value="B1">B1 – Intermediate</option>
+        <option value="A2">A2 – Elementary</option>
+        <option value="A1">A1 – Beginner</option>
+        <option value="Ninguno" data-i18n="none">No hablo inglés</option>
+      </select>
+      <div class="hint" data-i18n="enHint">Atendemos clientes en otros países: el inglés suma puntos.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5</span><span data-i18n="s5">Perfil</span></legend>
+      <div class="grid">
+        <div class="full">
+          <label class="f" for="linkedin" data-i18n="linkedinLbl">LinkedIn (opcional)</label>
+          <input type="url" id="linkedin" name="linkedin" placeholder="https://">
+        </div>
+        <div class="full">
+          <label class="f" for="cv" data-i18n="cvLbl">Hoja de vida en PDF (opcional, máx. 5 MB)</label>
+          <div class="file"><input type="file" id="cv" name="cv" accept="application/pdf"></div>
+          <div class="error" data-err="cv" data-i18n="errCv">El archivo debe ser PDF y pesar máximo 5 MB.</div>
+        </div>
+        <div class="full">
+          <label class="f req" for="motivacion" data-i18n="motLbl">¿Por qué quieres vender con Nuvika?</label>
+          <textarea id="motivacion" name="motivacion" required maxlength="1500"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="consent">
+        <input type="checkbox" name="acepta" id="acepta" required>
+        <span data-i18n="consent">Autorizo a Nuvika a tratar mis datos personales con el fin de evaluar mi postulación, conforme a su política de tratamiento de datos.</span>
+      </label>
+      <div class="error" data-err="acepta" data-i18n="errConsent">Debes aceptar para continuar.</div>
+    </fieldset>
+
+    <button type="submit" class="submit" id="submitBtn" data-i18n="submit">Enviar postulación</button>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="ic">✓</div>
+    <h2 data-i18n="thanksTitle">¡Gracias por postularte!</h2>
+    <p data-i18n="thanksText">Recibimos tu información. Nuestro equipo revisará tu perfil y te contactará si avanza en el proceso.</p>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Nuvika</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN: pega aquí la URL de la Web App de VENTAS
+   (termina en /exec). Es distinta a la de tutores.
+   Borra el texto de ejemplo y deja solo la URL entre comillas.
+   ============================================================ */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxuq8Vry6R9ufxv-72j7RK5OPGWZUBEnd4cpXyR5XtMJa8kIFE1GerOvHU69Q6cUcmivw/exec';
+
+const MAX_CV_BYTES = 5 * 1024 * 1024;
+
+const I18N = {
+  es: {},
+  en: {
+    title: 'Join the <span>Nuvika sales team</span>',
+    subtitle: 'We are looking for people with a talent for sales who want to bring technology education to more families, schools and institutions.',
+    chip1: 'Sales advisor', chip2: 'B2B executive · Schools', chip3: 'Telesales', chip4: 'Sales lead',
+    badge: 'Remote & hybrid · Attractive commissions · English is a plus',
+    s1: 'Personal information', nombre: 'Full name', email: 'Email', telefono: 'Phone / WhatsApp', pais: 'Country', ciudad: 'City',
+    s2: 'Role and conditions', cargoLbl: 'Which role are you applying for?',
+    modLbl: 'Preferred work mode', remote: 'Remote', onsite: 'On-site', hybrid: 'Hybrid', any: 'Any',
+    jorLbl: 'Schedule', full: 'Full time', part: 'Part time', comm: 'Commission only',
+    aspLbl: 'Monthly salary expectation', iniLbl: 'Start availability',
+    now: 'Immediately', '2w': 'In 2 weeks', '1m': 'In 1 month', more: 'More than 1 month',
+    select: 'Select…',
+    s3: 'Sales experience', expLbl: 'Years of sales experience',
+    exp0: 'No experience', exp1: 'Less than 1 year', exp2: '1 to 2 years', exp3: '3 to 5 years', exp4: 'More than 5 years',
+    cumLbl: 'Average quota attainment', c1: 'Over 100%', c2: '80% to 100%', c3: 'Under 80%', c4: "I haven't had quotas",
+    tiposLbl: 'What kind of sales have you done? (choose all that apply)',
+    t1: 'B2C (families / individuals)', t2: 'B2B (companies / schools)', t3: 'Phone', t4: 'Digital / WhatsApp / social', t5: 'In person / field', t6: 'None yet',
+    eduLbl: 'Have you sold educational products or services?', yes: 'Yes',
+    crmLbl: 'Which CRM or tools have you used?', other: 'Other', noneTool: 'None',
+    logroLbl: 'Tell us about your best sales achievement (optional)',
+    logroPh: 'E.g.: I beat my quarterly target by 130% closing 25 schools.',
+    s4: 'Languages', nivelIngles: 'English level', native: 'Native / Bilingual', none: "I don't speak English",
+    enHint: 'We serve clients in other countries: English earns extra points.',
+    s5: 'Profile', linkedinLbl: 'LinkedIn (optional)', cvLbl: 'Resume in PDF (optional, max 5 MB)',
+    motLbl: 'Why do you want to sell with Nuvika?',
+    consent: 'I authorize Nuvika to process my personal data for the purpose of evaluating my application, in accordance with its data processing policy.',
+    submit: 'Submit application', sending: 'Sending…',
+    errChoose: 'Please choose an option.', errMulti: 'Choose at least one option.',
+    errCv: 'The file must be a PDF of 5 MB or less.', errConsent: 'You must accept to continue.',
+    errForm: 'Please review the highlighted fields.', errSend: 'We could not send your application. Please try again in a few minutes.',
+    errConfig: 'The form is not configured yet (missing the Apps Script URL).',
+    thanksTitle: 'Thank you for applying!',
+    thanksText: 'We received your information. Our team will review your profile and contact you if it moves forward.'
+  }
+};
+const ES_EXTRA = { sending: 'Enviando…', errForm: 'Revisa los campos marcados.', errSend: 'No pudimos enviar tu postulación. Intenta de nuevo en unos minutos.', errConfig: 'El formulario aún no está configurado (falta la URL de Apps Script).', logroPh: 'Ej: Superé la meta trimestral en 130% cerrando 25 colegios.' };
+
+let lang = 'es';
+document.querySelectorAll('[data-i18n]').forEach(el => { I18N.es[el.dataset.i18n] = el.innerHTML; });
+Object.assign(I18N.es, ES_EXTRA);
+const t = k => (I18N[lang][k] ?? I18N.es[k]);
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  try { localStorage.setItem('nuvika_lang', l); } catch(e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+try { if (localStorage.getItem('nuvika_lang') === 'en') setLang('en'); } catch(e) {}
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const form = document.getElementById('applyForm');
+const alertBox = document.getElementById('formAlert');
+const btn = document.getElementById('submitBtn');
+
+function showErr(name, show){ const e = form.querySelector(`[data-err="${name}"]`); if (e) e.classList.toggle('show', show); }
+const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+function validate(){
+  let ok = form.checkValidity();
+  const rules = {
+    cargo: checked('cargo').length > 0,
+    sector_educativo: checked('sector_educativo').length > 0,
+    tipos_venta: checked('tipos_venta').length > 0,
+    crm: checked('crm').length > 0,
+    acepta: form.acepta.checked
+  };
+  const f = form.cv.files[0];
+  rules.cv = !f || (f.type === 'application/pdf' && f.size <= MAX_CV_BYTES);
+  for (const [k, v] of Object.entries(rules)) { showErr(k, !v); if (!v) ok = false; }
+  if (!ok) form.reportValidity();
+  return ok;
+}
+
+const fileToBase64 = file => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(',')[1]);
+  r.onerror = rej;
+  r.readAsDataURL(file);
+});
+
+form.addEventListener('change', e => { if (e.target.name) showErr(e.target.name, false); });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  alertBox.className = 'alert';
+  if (!validate()) { alertBox.textContent = t('errForm'); alertBox.className = 'alert err'; return; }
+  const m = String(ENDPOINT).match(/https:\/\/script\.google\.com\/[^\s'"]+\/exec/);
+  const url = m ? m[0] : '';
+  if (!url) { alertBox.textContent = t('errConfig'); alertBox.className = 'alert err'; return; }
+
+  btn.disabled = true; btn.textContent = t('sending');
+  try {
+    const payload = {
+      website: form.website.value,
+      nombre: form.nombre.value.trim(),
+      email: form.email.value.trim(),
+      telefono: form.telefono.value.trim(),
+      pais: form.pais.value.trim(),
+      ciudad: form.ciudad.value.trim(),
+      cargo: checked('cargo')[0],
+      modalidad: form.modalidad.value,
+      jornada: form.jornada.value,
+      aspiracion: form.aspiracion.value.trim(),
+      inicio: form.inicio.value,
+      experiencia_anios: form.experiencia_anios.value,
+      cumplimiento: form.cumplimiento.value,
+      tipos_venta: checked('tipos_venta'),
+      sector_educativo: checked('sector_educativo')[0],
+      crm: checked('crm'),
+      logro: form.logro.value.trim(),
+      nivel_ingles: form.nivel_ingles.value,
+      linkedin: form.linkedin.value.trim(),
+      motivacion: form.motivacion.value.trim(),
+      idioma_formulario: lang.toUpperCase()
+    };
+    const f = form.cv.files[0];
+    if (f) payload.cv = { name: f.name, type: f.type, base64: await fileToBase64(f) };
+
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify(payload) });
+    const text = await res.text();
+    let out;
+    try { out = JSON.parse(text); } catch (_) { throw new Error('Respuesta no válida del servidor (HTTP ' + res.status + ')'); }
+    if (!out.ok) throw new Error(out.error || 'error');
+
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err);
+    alertBox.textContent = t('errSend') + ' [' + (err && err.message ? err.message : err) + ']';
+    alertBox.className = 'alert err';
+  } finally {
+    btn.disabled = false; btn.textContent = t('submit');
+  }
+});
+</script>
+</body>
+</html>
