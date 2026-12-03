@@ -87,15 +87,15 @@
 </div>
 
 <section class="hero">
-  <h1 data-i18n="title">Únete al <span>equipo comercial de Nuvika</span></h1>
+  <h1 data-i18n="title">Únete al <span>equipo de ventas de Nuvika</span></h1>
   <p data-i18n="subtitle">Buscamos personas con talento para las ventas que quieran llevar la educación en tecnología a más familias, colegios e instituciones.</p>
   <div class="chips">
-    <span class="chip" data-i18n="chip1">Asesor comercial</span>
-    <span class="chip" data-i18n="chip2">Ejecutivo B2B · Colegios</span>
-    <span class="chip" data-i18n="chip3">Televentas</span>
-    <span class="chip" data-i18n="chip4">Líder comercial</span>
+    <span class="chip" data-i18n="chip1">100% remoto</span>
+    <span class="chip" data-i18n="chip2">Horario según tu disponibilidad</span>
+    <span class="chip" data-i18n="chip3">Comisiones atractivas</span>
+    <span class="chip" data-i18n="chip4">Educación en tecnología</span>
   </div>
-  <div class="badge">✦ <span data-i18n="badge">Remoto e híbrido · Comisiones atractivas · El inglés es un plus</span></div>
+  <div class="badge">✦ <span data-i18n="badge">Vacante de ventas · El inglés es un plus</span></div>
 </section>
 
 <main>
@@ -130,51 +130,16 @@
     </fieldset>
 
     <fieldset>
-      <legend><span class="n">2</span><span data-i18n="s2">Cargo y condiciones</span></legend>
-      <label class="f req" data-i18n="cargoLbl">¿A qué cargo te postulas?</label>
-      <div class="options">
-        <label class="opt"><input type="radio" name="cargo" value="Asesor comercial" required><span data-i18n="chip1">Asesor comercial</span></label>
-        <label class="opt"><input type="radio" name="cargo" value="Ejecutivo B2B (colegios e instituciones)"><span data-i18n="chip2">Ejecutivo B2B · Colegios</span></label>
-        <label class="opt"><input type="radio" name="cargo" value="Televentas"><span data-i18n="chip3">Televentas</span></label>
-        <label class="opt"><input type="radio" name="cargo" value="Líder comercial"><span data-i18n="chip4">Líder comercial</span></label>
-      </div>
-      <div class="error" data-err="cargo" data-i18n="errChoose">Selecciona una opción.</div>
-
-      <div class="grid" style="margin-top:16px">
-        <div>
-          <label class="f req" for="modalidad" data-i18n="modLbl">Modalidad preferida</label>
-          <select id="modalidad" name="modalidad" required>
-            <option value="" data-i18n="select">Selecciona…</option>
-            <option value="Remoto" data-i18n="remote">Remoto</option>
-            <option value="Presencial" data-i18n="onsite">Presencial</option>
-            <option value="Híbrido" data-i18n="hybrid">Híbrido</option>
-            <option value="Cualquiera" data-i18n="any">Cualquiera</option>
-          </select>
-        </div>
-        <div>
-          <label class="f req" for="jornada" data-i18n="jorLbl">Jornada</label>
-          <select id="jornada" name="jornada" required>
-            <option value="" data-i18n="select">Selecciona…</option>
-            <option value="Tiempo completo" data-i18n="full">Tiempo completo</option>
-            <option value="Medio tiempo" data-i18n="part">Medio tiempo</option>
-            <option value="Solo comisión" data-i18n="comm">Solo comisión</option>
-          </select>
-        </div>
-        <div>
-          <label class="f req" for="aspiracion" data-i18n="aspLbl">Aspiración salarial mensual</label>
-          <input type="text" id="aspiracion" name="aspiracion" required placeholder="Ej: COP 2.500.000 + comisiones">
-        </div>
-        <div>
-          <label class="f req" for="inicio" data-i18n="iniLbl">Disponibilidad para iniciar</label>
-          <select id="inicio" name="inicio" required>
-            <option value="" data-i18n="select">Selecciona…</option>
-            <option value="Inmediata" data-i18n="now">Inmediata</option>
-            <option value="En 2 semanas" data-i18n="2w">En 2 semanas</option>
-            <option value="En 1 mes" data-i18n="1m">En 1 mes</option>
-            <option value="Más de 1 mes" data-i18n="more">Más de 1 mes</option>
-          </select>
-        </div>
-      </div>
+      <legend><span class="n">2</span><span data-i18n="s2">Disponibilidad</span></legend>
+      <label class="f req" for="inicio" data-i18n="iniLbl">¿Cuándo podrías empezar?</label>
+      <select id="inicio" name="inicio" required>
+        <option value="" data-i18n="select">Selecciona…</option>
+        <option value="Inmediata" data-i18n="now">Inmediata</option>
+        <option value="En 2 semanas" data-i18n="2w">En 2 semanas</option>
+        <option value="En 1 mes" data-i18n="1m">En 1 mes</option>
+        <option value="Más de 1 mes" data-i18n="more">Más de 1 mes</option>
+      </select>
+      <div class="hint" data-i18n="iniHint">Trabajamos 100% remoto y tú defines tu horario según tu disponibilidad.</div>
     </fieldset>
 
     <fieldset>
@@ -311,13 +276,10 @@ const I18N = {
   en: {
     title: 'Join the <span>Nuvika sales team</span>',
     subtitle: 'We are looking for people with a talent for sales who want to bring technology education to more families, schools and institutions.',
-    chip1: 'Sales advisor', chip2: 'B2B executive · Schools', chip3: 'Telesales', chip4: 'Sales lead',
-    badge: 'Remote & hybrid · Attractive commissions · English is a plus',
+    chip1: '100% remote', chip2: 'Schedule based on your availability', chip3: 'Attractive commissions', chip4: 'Technology education',
+    badge: 'Sales position · English is a plus',
     s1: 'Personal information', nombre: 'Full name', email: 'Email', telefono: 'Phone / WhatsApp', pais: 'Country', ciudad: 'City',
-    s2: 'Role and conditions', cargoLbl: 'Which role are you applying for?',
-    modLbl: 'Preferred work mode', remote: 'Remote', onsite: 'On-site', hybrid: 'Hybrid', any: 'Any',
-    jorLbl: 'Schedule', full: 'Full time', part: 'Part time', comm: 'Commission only',
-    aspLbl: 'Monthly salary expectation', iniLbl: 'Start availability',
+    s2: 'Availability', iniLbl: 'When could you start?', iniHint: 'We work 100% remotely and you set your schedule based on your availability.',
     now: 'Immediately', '2w': 'In 2 weeks', '1m': 'In 1 month', more: 'More than 1 month',
     select: 'Select…',
     s3: 'Sales experience', expLbl: 'Years of sales experience',
@@ -372,7 +334,6 @@ const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked
 function validate(){
   let ok = form.checkValidity();
   const rules = {
-    cargo: checked('cargo').length > 0,
     sector_educativo: checked('sector_educativo').length > 0,
     tipos_venta: checked('tipos_venta').length > 0,
     crm: checked('crm').length > 0,
@@ -411,10 +372,10 @@ form.addEventListener('submit', async (e) => {
       telefono: form.telefono.value.trim(),
       pais: form.pais.value.trim(),
       ciudad: form.ciudad.value.trim(),
-      cargo: checked('cargo')[0],
-      modalidad: form.modalidad.value,
-      jornada: form.jornada.value,
-      aspiracion: form.aspiracion.value.trim(),
+      cargo: 'Ventas',
+      modalidad: 'Remoto',
+      jornada: 'Según disponibilidad',
+      aspiracion: 'No aplica',
       inicio: form.inicio.value,
       experiencia_anios: form.experiencia_anios.value,
       cumplimiento: form.cumplimiento.value,
