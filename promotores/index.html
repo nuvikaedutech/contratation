@@ -72,6 +72,16 @@
   .thanks{display:none;text-align:center;padding:48px 32px}
   .thanks .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:2rem}
   .thanks h2{color:var(--navy);margin:0 0 8px}
+  .social{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+  .social h3{margin:0 0 4px;color:var(--navy);font-size:1.2rem}
+  .social>p{margin:0 0 18px;color:var(--muted)}
+  .social-group{margin-top:14px}
+  .social-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .social-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .social-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:600;text-decoration:none;color:#fff;transition:transform .1s,opacity .15s}
+  .social-btn:hover{transform:translateY(-1px);opacity:.92;color:#fff}
+  .social-btn.ig{background:#c13584}
+  .social-btn.tt{background:#111111}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
   @media (max-width:640px){.grid{grid-template-columns:1fr}form,.thanks{padding:22px;border-radius:18px}}
 </style>
@@ -306,6 +316,24 @@
     <div class="ic">✓</div>
     <h2 data-i18n="thanksTitle">¡Gracias por postularte!</h2>
     <p data-i18n="thanksText">Recibimos tu información. Revisaremos tus redes y te contactaremos si tu perfil encaja con nuestras campañas.</p>
+    <div class="social">
+      <h3 data-i18n="followTitle">Mientras tanto, ¡síguenos en redes!</h3>
+      <p data-i18n="followSub">Conoce lo que hacemos y entérate primero de nuestras novedades.</p>
+      <div class="social-group">
+        <div class="social-label" data-i18n="commEs">Comunidad en español</div>
+        <div class="social-links">
+          <a class="social-btn ig" href="https://www.instagram.com/nuvika_es/" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span>@nuvika_es</span></a>
+          <a class="social-btn tt" href="https://www.tiktok.com/@nuvikaedutech" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.68 5.68 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"></path></svg><span>@nuvikaedutech</span></a>
+        </div>
+      </div>
+      <div class="social-group">
+        <div class="social-label" data-i18n="commEn">Comunidad en inglés</div>
+        <div class="social-links">
+          <a class="social-btn ig" href="https://www.instagram.com/nuvika_en/" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span>@nuvika_en</span></a>
+          <a class="social-btn tt" href="https://www.tiktok.com/@nuvikaedutechenglish" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.68 5.68 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"></path></svg><span>@nuvikaedutechenglish</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -353,6 +381,7 @@ const I18N = {
     errCv: 'The file must be a PDF of 5 MB or less.', errConsent: 'You must accept to continue.',
     errForm: 'Please review the highlighted fields.', errSend: 'We could not send your application. Please try again in a few minutes.',
     errConfig: 'The form is not configured yet (missing the Apps Script URL).',
+    followTitle: 'Meanwhile, follow us on social media!', followSub: 'See what we do and be the first to hear our news.', commEs: 'Spanish community', commEn: 'English community',
     thanksTitle: 'Thank you for applying!',
     thanksText: 'We received your information. We will review your channels and contact you if your profile fits our campaigns.'
   }
