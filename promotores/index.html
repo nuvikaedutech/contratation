@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuvika · Promotores de marca</title>
+<meta name="description" content="Postúlate como promotor de marca de Nuvika: creadores de contenido con comunidades de jóvenes gamers.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15134a; --ink:#2b2a5c; --muted:#6b6a8f;
+    --purple:#7b3ff2; --blue:#2f8bff; --grad:linear-gradient(135deg,#7b3ff2 0%,#2f8bff 100%);
+    --bg:#f6f5fc; --card:#ffffff; --line:#e4e2f3; --ok:#14a06b; --err:#d93a5b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Outfit",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:var(--purple)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto;padding:18px 20px}
+  .topbar img{height:44px;mix-blend-mode:multiply}
+  .lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+  .lang button{border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+  .lang button.active{background:var(--grad);color:#fff}
+
+  .hero{max-width:960px;margin:0 auto;padding:28px 20px 12px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 14px;color:var(--navy);font-weight:800}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.12rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem;color:var(--navy)}
+  .badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:#efe8ff;color:#5a26c9;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem}
+
+  main{max-width:760px;margin:24px auto 60px;padding:0 20px}
+  form,.thanks{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px -30px rgba(43,42,92,.35)}
+  fieldset{border:0;margin:0 0 28px;padding:0}
+  legend{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label.f{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .req::after{content:" *";color:var(--err)}
+  .hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],select,textarea{
+    width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fcfcff;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(123,63,242,.12)}
+  textarea{min-height:110px;resize:vertical}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt>span{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;background:#fcfcff;transition:.15s;height:100%}
+  .opt>span::before{content:"";width:18px;height:18px;flex:none;border:2px solid #c9c6e4;border-radius:6px;background:#fff}
+  .opt input[type=radio]+span::before{border-radius:50%}
+  .opt input:checked+span{border-color:var(--purple);background:#f3edff;color:#4b1fb0}
+  .opt input:checked+span::before{background:var(--grad);border-color:transparent;box-shadow:inset 0 0 0 3px #fff}
+  .opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(123,63,242,.18)}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  .star{color:var(--purple)}
+  .file{border:1.5px dashed #c9c6e4;border-radius:12px;padding:14px;background:#fcfcff}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--purple)}
+  .hp{position:absolute;left:-9999px}
+  .error{color:var(--err);font-size:.85rem;margin-top:6px;display:none}
+  .show{display:block}
+  button.submit{width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:1.1rem;font-weight:700;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 12px 30px -12px rgba(123,63,242,.7);transition:transform .1s,opacity .2s}
+  button.submit:hover{transform:translateY(-1px)}
+  button.submit:disabled{opacity:.6;cursor:wait;transform:none}
+  .alert{border-radius:12px;padding:12px 14px;margin-bottom:16px;display:none;font-weight:500}
+  .alert.err{background:#fdecef;color:#a3203d;display:block}
+  .thanks{display:none;text-align:center;padding:48px 32px}
+  .thanks .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:2rem}
+  .thanks h2{color:var(--navy);margin:0 0 8px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}form,.thanks{padding:22px;border-radius:18px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="../assets/logo.png" alt="Nuvika">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" class="active">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</div>
+
+<section class="hero">
+  <h1 data-i18n="title">Sé <span>promotor de marca Nuvika</span></h1>
+  <p data-i18n="subtitle">Buscamos creadores de contenido con una comunidad de jóvenes apasionados por los videojuegos, para mostrarles que pueden pasar de jugar a crear sus propios juegos con programación.</p>
+  <div class="chips">
+    <span class="chip">TikTok</span>
+    <span class="chip">YouTube</span>
+    <span class="chip">Instagram</span>
+    <span class="chip">Twitch</span>
+    <span class="chip">Kick</span>
+    <span class="chip">Discord</span>
+  </div>
+  <div class="badge">✦ <span data-i18n="badge">100% remoto · Para creadores de contenido gamer · Contenido en inglés es un plus</span></div>
+</section>
+
+<main>
+  <form id="applyForm" novalidate>
+    <div id="formAlert" class="alert" role="alert"></div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend><span class="n">1</span><span data-i18n="s1">Datos personales</span></legend>
+      <div class="grid">
+        <div class="full">
+          <label class="f req" for="nombre" data-i18n="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name">
+        </div>
+        <div>
+          <label class="f req" for="email" data-i18n="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div>
+          <label class="f req" for="telefono" data-i18n="telefono">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefono" name="telefono" required autocomplete="tel" placeholder="+57 300 000 0000">
+        </div>
+        <div>
+          <label class="f req" for="pais" data-i18n="pais">País</label>
+          <input type="text" id="pais" name="pais" required autocomplete="country-name">
+        </div>
+        <div>
+          <label class="f req" for="ciudad" data-i18n="ciudad">Ciudad</label>
+          <input type="text" id="ciudad" name="ciudad" required autocomplete="address-level2">
+        </div>
+        <div>
+          <label class="f req" for="edad" data-i18n="edad">Edad</label>
+          <input type="number" id="edad" name="edad" min="18" max="99" required>
+          <div class="hint" data-i18n="edadHint">Debes ser mayor de 18 años.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2</span><span data-i18n="s2">Tus redes</span></legend>
+      <label class="f req" data-i18n="platLbl">¿En qué plataformas creas contenido? (puedes elegir varias)</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="plataformas" value="TikTok"><span>TikTok</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="YouTube"><span>YouTube</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Instagram"><span>Instagram</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Twitch"><span>Twitch</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Kick"><span>Kick</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Discord"><span>Discord</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Facebook"><span>Facebook</span></label>
+        <label class="opt"><input type="checkbox" name="plataformas" value="Otra"><span data-i18n="other">Otra</span></label>
+      </div>
+      <div class="error" data-err="plataformas" data-i18n="errMulti">Elige al menos una opción.</div>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="full">
+          <label class="f req" for="red_principal" data-i18n="redLbl">Enlace a tu red principal</label>
+          <input type="url" id="red_principal" name="red_principal" required placeholder="https://www.tiktok.com/@tuusuario">
+        </div>
+        <div class="full">
+          <label class="f" for="red_secundaria" data-i18n="red2Lbl">Otra red (opcional)</label>
+          <input type="url" id="red_secundaria" name="red_secundaria" placeholder="https://">
+        </div>
+        <div>
+          <label class="f req" for="seguidores" data-i18n="segLbl">Seguidores totales (sumando redes)</label>
+          <select id="seguidores" name="seguidores" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Menos de 1.000" data-i18n="f0">Menos de 1.000</option>
+            <option value="1.000 - 10.000">1.000 – 10.000</option>
+            <option value="10.000 - 50.000">10.000 – 50.000</option>
+            <option value="50.000 - 100.000">50.000 – 100.000</option>
+            <option value="100.000 - 500.000">100.000 – 500.000</option>
+            <option value="Más de 500.000" data-i18n="f5">Más de 500.000</option>
+          </select>
+        </div>
+        <div>
+          <label class="f req" for="vistas" data-i18n="vistasLbl">Vistas promedio por publicación</label>
+          <select id="vistas" name="vistas" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Menos de 500" data-i18n="v0">Menos de 500</option>
+            <option value="500 - 2.000">500 – 2.000</option>
+            <option value="2.000 - 10.000">2.000 – 10.000</option>
+            <option value="10.000 - 50.000">10.000 – 50.000</option>
+            <option value="Más de 50.000" data-i18n="v4">Más de 50.000</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3</span><span data-i18n="s3">Tu comunidad</span></legend>
+      <label class="f req" data-i18n="audLbl">Edad principal de tu audiencia (puedes elegir varias)</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="edad_audiencia" value="8-12 años"><span data-i18n="a1">8 a 12 años</span></label>
+        <label class="opt"><input type="checkbox" name="edad_audiencia" value="13-17 años"><span data-i18n="a2">13 a 17 años</span></label>
+        <label class="opt"><input type="checkbox" name="edad_audiencia" value="18-24 años"><span data-i18n="a3">18 a 24 años</span></label>
+        <label class="opt"><input type="checkbox" name="edad_audiencia" value="25+ años"><span data-i18n="a4">25 años o más</span></label>
+      </div>
+      <div class="error" data-err="edad_audiencia" data-i18n="errMulti">Elige al menos una opción.</div>
+
+      <div style="margin-top:16px">
+        <label class="f req" data-i18n="juegosLbl">¿Sobre qué juegos creas contenido?</label>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="juegos" value="Minecraft"><span>Minecraft</span></label>
+          <label class="opt"><input type="checkbox" name="juegos" value="Roblox"><span>Roblox</span></label>
+          <label class="opt"><input type="checkbox" name="juegos" value="Fortnite"><span>Fortnite</span></label>
+          <label class="opt"><input type="checkbox" name="juegos" value="Free Fire"><span>Free Fire</span></label>
+          <label class="opt"><input type="checkbox" name="juegos" value="Brawl Stars"><span>Brawl Stars</span></label>
+          <label class="opt"><input type="checkbox" name="juegos" value="Otros"><span data-i18n="others">Otros</span></label>
+        </div>
+        <div class="error" data-err="juegos" data-i18n="errMulti">Elige al menos una opción.</div>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <div>
+          <label class="f req" for="pais_audiencia" data-i18n="paisAudLbl">País principal de tu audiencia</label>
+          <input type="text" id="pais_audiencia" name="pais_audiencia" required>
+        </div>
+        <div>
+          <label class="f req" for="idioma_contenido" data-i18n="idiomaLbl">Idioma de tu contenido</label>
+          <select id="idioma_contenido" name="idioma_contenido" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Español" data-i18n="optEs">Español</option>
+            <option value="Inglés" data-i18n="optEn">Inglés</option>
+            <option value="Ambos" data-i18n="optBoth">Ambos</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4</span><span data-i18n="s4">Tu contenido</span></legend>
+      <label class="f req" data-i18n="tipoLbl">¿Qué tipo de contenido haces?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Gameplays"><span>Gameplays</span></label>
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Tutoriales"><span data-i18n="tc2">Tutoriales</span></label>
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Shorts / Reels"><span>Shorts / Reels</span></label>
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Streams en vivo"><span data-i18n="tc4">Streams en vivo</span></label>
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Reseñas"><span data-i18n="tc5">Reseñas</span></label>
+        <label class="opt"><input type="checkbox" name="tipo_contenido" value="Tecnología / programación"><span data-i18n="tc6">Tecnología / programación</span></label>
+      </div>
+      <div class="error" data-err="tipo_contenido" data-i18n="errMulti">Elige al menos una opción.</div>
+
+      <div class="grid" style="margin-top:16px">
+        <div>
+          <label class="f req" for="frecuencia" data-i18n="freqLbl">¿Con qué frecuencia publicas?</label>
+          <select id="frecuencia" name="frecuencia" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Todos los días" data-i18n="fq1">Todos los días</option>
+            <option value="Varias veces por semana" data-i18n="fq2">Varias veces por semana</option>
+            <option value="Una vez por semana" data-i18n="fq3">Una vez por semana</option>
+            <option value="Menos de una vez por semana" data-i18n="fq4">Menos de una vez por semana</option>
+          </select>
+        </div>
+        <div>
+          <label class="f req" for="inicio" data-i18n="iniLbl">¿Cuándo podrías empezar?</label>
+          <select id="inicio" name="inicio" required>
+            <option value="" data-i18n="select">Selecciona…</option>
+            <option value="Inmediata" data-i18n="now">Inmediata</option>
+            <option value="En 2 semanas" data-i18n="2w">En 2 semanas</option>
+            <option value="En 1 mes" data-i18n="1m">En 1 mes</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f req" data-i18n="marcasLbl">¿Has hecho colaboraciones con marcas?</label>
+          <div class="options">
+            <label class="opt"><input type="radio" name="colab_marcas" value="Sí" required><span data-i18n="yes">Sí</span></label>
+            <label class="opt"><input type="radio" name="colab_marcas" value="No"><span>No</span></label>
+          </div>
+          <div class="error" data-err="colab_marcas" data-i18n="errChoose">Selecciona una opción.</div>
+        </div>
+        <div class="full">
+          <label class="f" for="colab_link" data-i18n="colabLinkLbl">Enlace a una colaboración que hayas hecho (opcional)</label>
+          <input type="url" id="colab_link" name="colab_link" placeholder="https://">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5</span><span data-i18n="s5">Tu propuesta</span></legend>
+      <div class="grid">
+        <div class="full">
+          <label class="f req" for="propuesta" data-i18n="propLbl">¿Cómo darías a conocer Nuvika a tu comunidad?</label>
+          <textarea id="propuesta" name="propuesta" required maxlength="1500" data-i18n-ph="propPh" placeholder="Ej: Un reto en Minecraft donde programo un minijuego con mis seguidores y les muestro cómo aprender en Nuvika."></textarea>
+        </div>
+        <div class="full">
+          <label class="f" for="cv" data-i18n="cvLbl">Media kit en PDF (opcional, máx. 5 MB)</label>
+          <div class="file"><input type="file" id="cv" name="cv" accept="application/pdf"></div>
+          <div class="hint" data-i18n="cvHint">Un resumen de tus redes, métricas y colaboraciones anteriores.</div>
+          <div class="error" data-err="cv" data-i18n="errCv">El archivo debe ser PDF y pesar máximo 5 MB.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="consent">
+        <input type="checkbox" name="acepta" id="acepta" required>
+        <span data-i18n="consent">Autorizo a Nuvika a tratar mis datos personales con el fin de evaluar mi postulación, conforme a su política de tratamiento de datos. Me comprometo a crear contenido apropiado para una audiencia joven.</span>
+      </label>
+      <div class="error" data-err="acepta" data-i18n="errConsent">Debes aceptar para continuar.</div>
+    </fieldset>
+
+    <button type="submit" class="submit" id="submitBtn" data-i18n="submit">Enviar postulación</button>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="ic">✓</div>
+    <h2 data-i18n="thanksTitle">¡Gracias por postularte!</h2>
+    <p data-i18n="thanksText">Recibimos tu información. Revisaremos tus redes y te contactaremos si tu perfil encaja con nuestras campañas.</p>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Nuvika</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN: pega aquí la URL de la Web App de PROMOTORES
+   (termina en /exec). Es distinta a la de tutores y ventas.
+   Borra el texto de ejemplo y deja solo la URL entre comillas.
+   ============================================================ */
+const ENDPOINT = 'PEGA_AQUI_LA_URL_DEL_WEB_APP';
+
+const MAX_CV_BYTES = 5 * 1024 * 1024;
+
+const I18N = {
+  es: {},
+  en: {
+    title: 'Become a <span>Nuvika brand promoter</span>',
+    subtitle: 'We are looking for content creators with a community of young people passionate about video games, to show them they can go from playing games to creating their own with code.',
+    badge: '100% remote · For gaming content creators · English content is a plus',
+    s1: 'Personal information', nombre: 'Full name', email: 'Email', telefono: 'Phone / WhatsApp', pais: 'Country', ciudad: 'City',
+    edad: 'Age', edadHint: 'You must be at least 18 years old.',
+    s2: 'Your channels', platLbl: 'Which platforms do you create content on? (choose all that apply)', other: 'Other',
+    redLbl: 'Link to your main channel', red2Lbl: 'Another channel (optional)',
+    segLbl: 'Total followers (all channels)', select: 'Select…', f0: 'Under 1,000', f5: 'Over 500,000',
+    vistasLbl: 'Average views per post', v0: 'Under 500', v4: 'Over 50,000',
+    s3: 'Your community', audLbl: 'Main age of your audience (choose all that apply)',
+    a1: '8 to 12', a2: '13 to 17', a3: '18 to 24', a4: '25 or older',
+    juegosLbl: 'Which games do you create content about?', others: 'Others',
+    paisAudLbl: 'Main country of your audience', idiomaLbl: 'Language of your content',
+    optEs: 'Spanish', optEn: 'English', optBoth: 'Both',
+    s4: 'Your content', tipoLbl: 'What kind of content do you make?',
+    tc2: 'Tutorials', tc4: 'Live streams', tc5: 'Reviews', tc6: 'Tech / coding',
+    freqLbl: 'How often do you post?', fq1: 'Every day', fq2: 'Several times a week', fq3: 'Once a week', fq4: 'Less than once a week',
+    iniLbl: 'When could you start?', now: 'Immediately', '2w': 'In 2 weeks', '1m': 'In 1 month',
+    marcasLbl: 'Have you done brand collaborations?', yes: 'Yes',
+    colabLinkLbl: 'Link to a collaboration you have done (optional)',
+    s5: 'Your proposal', propLbl: 'How would you introduce Nuvika to your community?',
+    propPh: 'E.g.: A Minecraft challenge where I code a mini-game with my followers and show them how to learn at Nuvika.',
+    cvLbl: 'Media kit in PDF (optional, max 5 MB)', cvHint: 'A summary of your channels, metrics and past collaborations.',
+    consent: 'I authorize Nuvika to process my personal data for the purpose of evaluating my application, in accordance with its data processing policy. I commit to creating content appropriate for a young audience.',
+    submit: 'Submit application', sending: 'Sending…',
+    errChoose: 'Please choose an option.', errMulti: 'Choose at least one option.',
+    errCv: 'The file must be a PDF of 5 MB or less.', errConsent: 'You must accept to continue.',
+    errForm: 'Please review the highlighted fields.', errSend: 'We could not send your application. Please try again in a few minutes.',
+    errConfig: 'The form is not configured yet (missing the Apps Script URL).',
+    thanksTitle: 'Thank you for applying!',
+    thanksText: 'We received your information. We will review your channels and contact you if your profile fits our campaigns.'
+  }
+};
+const ES_EXTRA = { sending: 'Enviando…', errForm: 'Revisa los campos marcados.', errSend: 'No pudimos enviar tu postulación. Intenta de nuevo en unos minutos.', errConfig: 'El formulario aún no está configurado (falta la URL de Apps Script).', propPh: 'Ej: Un reto en Minecraft donde programo un minijuego con mis seguidores y les muestro cómo aprender en Nuvika.' };
+
+let lang = 'es';
+document.querySelectorAll('[data-i18n]').forEach(el => { I18N.es[el.dataset.i18n] = el.innerHTML; });
+Object.assign(I18N.es, ES_EXTRA);
+const t = k => (I18N[lang][k] ?? I18N.es[k]);
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  try { localStorage.setItem('nuvika_lang', l); } catch(e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+try { if (localStorage.getItem('nuvika_lang') === 'en') setLang('en'); } catch(e) {}
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const form = document.getElementById('applyForm');
+const alertBox = document.getElementById('formAlert');
+const btn = document.getElementById('submitBtn');
+
+function showErr(name, show){ const e = form.querySelector(`[data-err="${name}"]`); if (e) e.classList.toggle('show', show); }
+const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+function validate(){
+  let ok = form.checkValidity();
+  const rules = {
+    plataformas: checked('plataformas').length > 0,
+    edad_audiencia: checked('edad_audiencia').length > 0,
+    juegos: checked('juegos').length > 0,
+    tipo_contenido: checked('tipo_contenido').length > 0,
+    colab_marcas: checked('colab_marcas').length > 0,
+    acepta: form.acepta.checked
+  };
+  const f = form.cv.files[0];
+  rules.cv = !f || (f.type === 'application/pdf' && f.size <= MAX_CV_BYTES);
+  for (const [k, v] of Object.entries(rules)) { showErr(k, !v); if (!v) ok = false; }
+  if (!ok) form.reportValidity();
+  return ok;
+}
+
+const fileToBase64 = file => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(',')[1]);
+  r.onerror = rej;
+  r.readAsDataURL(file);
+});
+
+form.addEventListener('change', e => { if (e.target.name) showErr(e.target.name, false); });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  alertBox.className = 'alert';
+  if (!validate()) { alertBox.textContent = t('errForm'); alertBox.className = 'alert err'; return; }
+  const m = String(ENDPOINT).match(/https:\/\/script\.google\.com\/[^\s'"]+\/exec/);
+  const url = m ? m[0] : '';
+  if (!url) { alertBox.textContent = t('errConfig'); alertBox.className = 'alert err'; return; }
+
+  btn.disabled = true; btn.textContent = t('sending');
+  try {
+    const payload = {
+      website: form.website.value,
+      nombre: form.nombre.value.trim(),
+      email: form.email.value.trim(),
+      telefono: form.telefono.value.trim(),
+      pais: form.pais.value.trim(),
+      ciudad: form.ciudad.value.trim(),
+      edad: form.edad.value,
+      plataformas: checked('plataformas'),
+      red_principal: form.red_principal.value.trim(),
+      red_secundaria: form.red_secundaria.value.trim(),
+      seguidores: form.seguidores.value,
+      vistas: form.vistas.value,
+      edad_audiencia: checked('edad_audiencia'),
+      juegos: checked('juegos'),
+      pais_audiencia: form.pais_audiencia.value.trim(),
+      idioma_contenido: form.idioma_contenido.value,
+      tipo_contenido: checked('tipo_contenido'),
+      frecuencia: form.frecuencia.value,
+      inicio: form.inicio.value,
+      colab_marcas: checked('colab_marcas')[0],
+      colab_link: form.colab_link.value.trim(),
+      propuesta: form.propuesta.value.trim(),
+      idioma_formulario: lang.toUpperCase()
+    };
+    const f = form.cv.files[0];
+    if (f) payload.cv = { name: f.name, type: f.type, base64: await fileToBase64(f) };
+
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify(payload) });
+    const text = await res.text();
+    let out;
+    try { out = JSON.parse(text); } catch (_) { throw new Error('Respuesta no válida del servidor (HTTP ' + res.status + ')'); }
+    if (!out.ok) throw new Error(out.error || 'error');
+
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err);
+    alertBox.textContent = t('errSend') + ' [' + (err && err.message ? err.message : err) + ']';
+    alertBox.className = 'alert err';
+  } finally {
+    btn.disabled = false; btn.textContent = t('submit');
+  }
+});
+</script>
+</body>
+</html>
